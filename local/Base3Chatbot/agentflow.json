@@ -1,0 +1,32 @@
+{
+        "nodes": [
+                { "id": "assistent", "type": "aiassistantnode", "docks": {
+                        "chatmodel": [ "llm" ],
+                        "memory": [ "shorttermmemory" ],
+                        "tools": [ "currenttime" ],
+                        "logger": [ "log" ]
+                } }
+        ],
+        "resources": [
+                { "id": "log", "type": "loggerresource", "config": {
+                        "scope": { "mode": "fixed", "value": "Base3Chatbot" }
+                } },
+		{ "id": "llm", "type": "mistralchatmodelagentresource", "config": {
+			"endpoint": { "mode": "config", "section": "assistant", "key": "endpoint" },
+			"apikey": { "mode": "config", "section": "assistant", "key": "apikey" },
+			"model": { "mode": "config", "section": "assistant", "key": "model" },
+			"temperature": { "mode": "config", "section": "assistant", "key": "temperature" },
+			"maxtokens": { "mode": "config", "section": "assistant", "key": "maxtokens" }
+		} },
+		{ "id": "currenttime", "type": "currenttimeagenttool" },
+		{ "id": "shorttermmemory", "type": "sessionmemoryagentresource", "config": {
+			"namespace": { "mode": "fixed", "value": "Base3Chatbot" },
+			"max": { "mode": "fixed", "value": 20 }
+		} }
+        ],
+        "connections": [
+                { "from": "__input__", "output": "system", "to": "assistent", "input": "system" },
+                { "from": "__input__", "output": "user", "to": "assistent", "input": "prompt" }
+        ]
+}
+
